@@ -77,6 +77,7 @@ const jumpTo = (url) => {
     </div>
 
     <!-- 统计数据区域 -->
+    <!-- 暂时隐藏统计数据
     <div class="statistics-section">
       <n-grid cols="2 s:4 l:4" x-gap="20" y-gap="20" item-responsive responsive="screen">
         <n-gi span="1">
@@ -116,8 +117,10 @@ const jumpTo = (url) => {
         </n-gi>
       </n-grid>
     </div>
+    -->
 
     <!-- 服务卡片区域 -->
+    <!-- 暂时隐藏服务卡片
     <div class="services-section">
       <h2 class="section-title">我们的服务</h2>
       <n-grid cols="2 m:3 l:6" x-gap="26" y-gap="26" item-responsive responsive="screen">
@@ -130,6 +133,7 @@ const jumpTo = (url) => {
         </n-gi>
       </n-grid>
     </div>
+    -->
 
     <!-- 活动时间轴区域 -->
     <Timeline />
