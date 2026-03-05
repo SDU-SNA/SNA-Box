@@ -24,6 +24,34 @@ npm run build
 npm run preview
 ```
 
+## 🌐 部署
+
+本项目使用GitHub Actions自动部署到GitHub Pages。
+
+### 配置步骤
+
+1. 在GitHub仓库设置中启用GitHub Pages
+   - 进入 Settings > Pages
+   - Source选择 "GitHub Actions"
+
+2. 推送代码到main分支
+   ```bash
+   git push origin main
+   ```
+
+3. GitHub Actions会自动构建并部署
+   - 查看部署状态：Actions标签页
+   - 访问地址：`https://your-username.github.io/SDU-SNA/`
+
+### 本地部署测试
+
+使用gh-pages手动部署：
+```bash
+npm install -D gh-pages
+npm run build
+npx gh-pages -d dist
+```
+
 ## 📁 项目结构
 
 ```
