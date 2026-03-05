@@ -18,7 +18,7 @@ import ConnectWithoutContactRound from '@vicons/material/ConnectWithoutContactRo
 import LogoWechat from '@vicons/carbon/LogoWechat'
 import AlternateEmailFilled from '@vicons/material/AlternateEmailFilled'
 import Github from '@vicons/fa/Github'
-import IosLink from '@vicons/ionicons4/IosLink'
+import { LinkOutline } from '@vicons/ionicons5'
 
 const showWechatModal = ref(false)
 const showQQModal = ref(false)
@@ -73,7 +73,7 @@ const jumpTo = (url) => {
                       </n-icon>
                       <span style="font-size: medium">QQ群：123456789</span>
                       <n-icon size="18">
-                        <IosLink />
+                        <LinkOutline />
                       </n-icon>
                     </n-button>
                   </div>
@@ -88,7 +88,7 @@ const jumpTo = (url) => {
                       </n-icon>
                       <span style="font-size: medium">微信：myorganization</span>
                       <n-icon size="18">
-                        <IosLink />
+                        <LinkOutline />
                       </n-icon>
                     </n-button>
                   </div>
@@ -103,7 +103,7 @@ const jumpTo = (url) => {
                       </n-icon>
                       <span style="font-size: medium">GitHub: myorg</span>
                       <n-icon size="18">
-                        <IosLink />
+                        <LinkOutline />
                       </n-icon>
                     </n-button>
                   </div>
@@ -129,7 +129,7 @@ const jumpTo = (url) => {
                     <n-button text @click="jumpTo('https://example.com')">
                       <span style="font-size: medium">&nbsp; 链接1</span>
                       <n-icon size="18">
-                        <IosLink />
+                        <LinkOutline />
                       </n-icon>
                     </n-button>
                   </div>
@@ -140,7 +140,7 @@ const jumpTo = (url) => {
                     <n-button text @click="jumpTo('https://example.com')">
                       <span style="font-size: medium">&nbsp; 链接2</span>
                       <n-icon size="18">
-                        <IosLink />
+                        <LinkOutline />
                       </n-icon>
                     </n-button>
                   </div>
