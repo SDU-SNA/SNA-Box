@@ -83,15 +83,11 @@ const currentUrl = () => {
       <!-- Logo -->
       <n-gi offset="4" span="4 s:3 l:3">
         <img 
-          src="/logo.png" 
+          src="@/assets/logo.png" 
           alt="SDU-SNA" 
           class="logo-img" 
           @click="router.push('/')"
-          @error="(e) => e.target.style.display = 'none'"
         >
-        <div v-if="!logoLoaded" class="logo-text" @click="router.push('/')">
-          SDU-SNA
-        </div>
       </n-gi>
 
       <!-- 桌面端导航 -->
@@ -152,20 +148,16 @@ const currentUrl = () => {
 }
 
 .logo-img {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
-  margin-top: 12px;
+  margin-top: 8px;
   object-fit: contain;
+  transition: transform 0.3s;
 }
 
-.logo-text {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #667eea;
-  cursor: pointer;
-  padding-top: 12px;
-  display: inline-block;
+.logo-img:hover {
+  transform: scale(1.05);
 }
 
 /* 导航按钮样式 */
