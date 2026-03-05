@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Reference projects and documentation
+bitnp-website-master/
+docs/reference/
+COMMITS.md
