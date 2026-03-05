@@ -79,79 +79,89 @@ const currentUrl = () => {
 
 <template>
   <n-layout-header bordered>
-    <n-grid cols="48" x-gap="5px" item-responsive responsive="screen">
+    <div class="header-container">
       <!-- Logo -->
-      <n-gi offset="4" span="4 s:3 l:3">
+      <div class="logo-section" @click="router.push('/')">
         <img 
           src="@/assets/logo.png" 
           alt="SDU-SNA" 
-          class="logo-img" 
-          @click="router.push('/')"
+          class="logo-img"
         >
-      </n-gi>
+      </div>
 
       <!-- 桌面端导航 -->
-      <n-gi offset="0" span="0 s:5 l:3" v-for="item in menuOptions" :key="item.key">
+      <div class="nav-section">
         <n-button
+          v-for="item in menuOptions"
+          :key="item.key"
           text
           @click="handleSelect(item.key)"
           class="nav-btn"
         >
-          <n-icon :size="25">
+          <n-icon :size="20">
             <component :is="item.icon" />
           </n-icon>
           <span class="nav-text">{{ item.label }}</span>
         </n-button>
-      </n-gi>
+      </div>
 
-      <!-- GitHub -->
-      <n-gi offset="0 s:10 l:10" span="0 s:2 l:2">
+      <!-- 右侧按钮组 -->
+      <div class="action-section">
         <n-button text @click="jumpTo('https://github.com')" class="icon-btn">
-          <n-icon :size="25">
+          <n-icon :size="22">
             <Github />
           </n-icon>
         </n-button>
-      </n-gi>
-
-      <!-- 分享 -->
-      <n-gi offset="0" span="0 s:2 l:2">
         <n-button class="clipbtn icon-btn" :data-clipboard-text="currentUrl()" text>
-          <n-icon :size="25">
+          <n-icon :size="22">
             <ShareSocialOutline />
           </n-icon>
         </n-button>
-      </n-gi>
+      </div>
 
-      <!-- 移动端标题 -->
-      <n-gi offset="0" span="15 s:0 l:0">
+      <!-- 移动端 -->
+      <div class="mobile-section">
         <span class="mobile-title">SDU-SNA</span>
-      </n-gi>
-
-      <!-- 移动端菜单 -->
-      <n-gi offset="18" span="4 s:0 l:0">
         <n-dropdown :options="menuOptions" @select="handleSelect" size="huge">
-          <n-button text class="icon-btn">
-            <n-icon :size="25">
+          <n-button text class="mobile-menu-btn">
+            <n-icon :size="24">
               <BarsOutlined />
             </n-icon>
           </n-button>
         </n-dropdown>
-      </n-gi>
-    </n-grid>
+      </div>
+    </div>
   </n-layout-header>
 </template>
 
 <style scoped>
 .n-layout-header {
-  padding: 4px 0 3px 0;
+  padding: 0;
   background: white;
+  height: 60px;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo区域 */
+.logo-section {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 0;
 }
 
 .logo-img {
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  margin-top: 8px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   transition: transform 0.3s;
 }
@@ -160,13 +170,22 @@ const currentUrl = () => {
   transform: scale(1.05);
 }
 
-/* 导航按钮样式 */
-.nav-btn {
-  padding: 12px 8px 14px 8px;
+/* 导航区域 */
+.nav-section {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
+  flex: 1;
+  margin-left: 40px;
+}
+
+.nav-btn {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   transition: all 0.3s;
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -174,23 +193,42 @@ const currentUrl = () => {
 }
 
 .nav-text {
-  font-size: 17px;
+  font-size: 16px;
 }
 
-/* 图标按钮 */
+/* 右侧按钮区域 */
+.action-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .icon-btn {
-  padding: 12px 8px 14px 8px;
+  padding: 8px 12px;
+  transition: all 0.3s;
 }
 
 .icon-btn:hover {
   color: #667eea;
 }
 
+/* 移动端 */
+.mobile-section {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  justify-content: space-between;
+}
+
 .mobile-title {
-  font-size: 1rem;
-  display: inline-block;
-  padding-top: 0.6rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.mobile-menu-btn {
+  padding: 8px;
 }
 
 /* 移除按钮焦点边框 */
@@ -204,16 +242,19 @@ const currentUrl = () => {
 }
 
 /* 响应式 */
-@media only screen and (max-width: 767px) {
-  .nav-btn,
-  .icon-btn {
+@media only screen and (max-width: 768px) {
+  .header-container {
+    padding: 0 20px;
+  }
+
+  .logo-section,
+  .nav-section,
+  .action-section {
     display: none;
   }
-}
 
-@media only screen and (min-width: 768px) {
-  .mobile-title {
-    display: none;
+  .mobile-section {
+    display: flex;
   }
 }
 </style>
