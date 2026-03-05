@@ -67,10 +67,10 @@ const jumpTo = (url) => {
     <div class="banner-section">
       <n-space vertical align="center">
         <h1 class="main-title">
-          欢迎来到我的组织
+          欢迎来到山东大学学生网络协会
         </h1>
         <p class="subtitle">
-          这里是副标题，描述组织的使命和愿景
+          连接网络世界，共享技术知识，培养创新人才
         </p>
       </n-space>
     </div>

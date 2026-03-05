@@ -1,6 +1,6 @@
-# 我的组织网站
+# SDU-SNA 网站
 
-基于BITNP网站项目搭建的组织官网。
+山东大学学生网络协会官方网站。
 
 ## 🚀 快速开始
 
@@ -27,7 +27,7 @@ npm run preview
 ## 📁 项目结构
 
 ```
-my-organization-website/
+sdu-sna-website/
 ├── public/              # 静态资源
 ├── src/
 │   ├── assets/         # 资源文件

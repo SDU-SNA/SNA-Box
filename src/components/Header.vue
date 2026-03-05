@@ -74,7 +74,7 @@ const currentUrl = () => {
       <!-- Logo -->
       <n-gi offset="4" span="4 s:3 l:3">
         <div class="logo" @click="router.push('/')">
-          <span class="logo-text">我的组织</span>
+          <span class="logo-text">SDU-SNA</span>
         </div>
       </n-gi>
 
@@ -110,7 +110,7 @@ const currentUrl = () => {
 
       <!-- 移动端标题 -->
       <n-gi offset="0" span="15 s:0 l:0">
-        <span class="mobile-title">我的组织</span>
+        <span class="mobile-title">SDU-SNA</span>
       </n-gi>
 
       <!-- 移动端菜单 -->

@@ -6,15 +6,16 @@ import { NSpace, NGrid, NGi } from 'naive-ui'
   <div class="about-container">
     <div class="about-header">
       <h1>关于我们</h1>
-      <p>了解我们的故事、使命和团队</p>
+      <p>了解SDU-SNA的故事、使命和团队</p>
     </div>
 
     <div class="about-content">
       <!-- 组织介绍 -->
       <section class="section">
-        <h2>组织简介</h2>
+        <h2>协会简介</h2>
         <p>
-          这里是组织的详细介绍。可以描述组织的成立背景、发展历程、核心价值观等内容。
+          山东大学学生网络协会（SDU-SNA）成立于XXXX年，是一个致力于网络技术学习、交流和实践的学生组织。
+          我们为对网络技术、编程开发、信息安全等领域感兴趣的同学提供学习平台和实践机会。
         </p>
       </section>
 

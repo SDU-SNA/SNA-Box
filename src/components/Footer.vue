@@ -39,13 +39,13 @@ const jumpTo = (url) => {
               <div class="footer-logo">Logo</div>
             </n-space>
             <n-space justify="center">
-              <span class="org-name-zh"><b>我的组织全称</b></span>
+              <span class="org-name-zh"><b>山东大学学生网络协会</b></span>
             </n-space>
             <n-space justify="center">
-              <span class="org-name-en">My Organization Name</span>
+              <span class="org-name-en">Student Network Association of SDU</span>
             </n-space>
             <n-space justify="center">
-              <span class="org-slogan">组织口号</span>
+              <span class="org-slogan">连接网络 · 共享知识</span>
             </n-space>
           </n-gi>
 
@@ -155,7 +155,7 @@ const jumpTo = (url) => {
         <div class="copyright">
           <span>
             <n-gradient-text gradient="linear-gradient(62deg, #8EC5FC 0%, #E0C3FC 100%)">
-              Copyright © 2024 我的组织 All Rights Reserved.
+              Copyright © 2024 山东大学学生网络协会 All Rights Reserved.
             </n-gradient-text>
           </span>
         </div>

@@ -37,7 +37,7 @@ const services = [
   <div class="services-container">
     <div class="services-header">
       <h1>服务项目</h1>
-      <p>我们提供的专业服务</p>
+      <p>SDU-SNA提供的专业服务</p>
     </div>
 
     <div class="services-content">
