@@ -1,41 +1,108 @@
 <script setup>
-import { ref } from 'vue'
-import { NSpace, NIcon, NButton } from 'naive-ui'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { NIcon, NButton } from 'naive-ui'
 import { LinkOutline } from '@vicons/ionicons5'
 import ArrowUpOutline from '@vicons/ionicons5/ArrowUpOutline'
 import CreateOutline from '@vicons/ionicons5/CreateOutline'
 
-// 活动数据
-const activities = ref([
+// 轮播图数据
+const carouselItems = ref([
   {
-    date: '2024/03/15',
-    title: '春季技术分享会',
-    description: '邀请业界专家分享最新技术趋势',
-    tags: ['技术分享', '行业前沿'],
+    id: 1,
+    title: '校园网使用指南',
+    date: '2024/03/07',
+    description: '快来这里get校园网使用方法~~',
+    detail: '这里教会大家如何给校园网充值、多种设备多种方式多种方式连接校园网（ˉ▽ˉ；）',
+    image: '/carousel-1.jpg',
     link: '#'
   },
   {
-    date: '2024/03/20 19:00',
-    title: '编程竞赛培训',
-    description: '算法与数据结构专题培训',
-    tags: ['算法', '竞赛'],
+    id: 2,
+    title: '新生入学指导',
+    date: '2024/03/10',
+    description: '帮助新生快速适应校园生活',
+    detail: '包含校园卡使用、宿舍网络配置、常用软件推荐等内容',
+    image: '/carousel-2.jpg',
+    link: '#'
+  },
+  {
+    id: 3,
+    title: '技术讲座预告',
+    date: '2024/03/15',
+    description: '邀请业界专家分享前沿技术',
+    detail: '涵盖人工智能、云计算、网络安全等热门领域',
+    image: '/carousel-3.jpg',
+    link: '#'
+  }
+])
+
+// 时间轴事件数据
+const timelineEvents = ref([
+  {
+    date: '2024/03/07',
+    title: '网络安全宣传周系列活动',
+    description: '网络安全为人民，网络安全靠人民',
+    link: '#'
+  },
+  {
+    date: '2024/03/18 19:00',
+    title: '计算机知识科普讲座来啦',
+    description: '更有直播福利环节等你来哦~',
     link: '#'
   },
   {
     date: '2024/03/25 7:30-12:00',
-    title: '校园网络维护活动',
-    description: '为同学们提供网络技术支持',
-    tags: ['志愿服务', '技术支持'],
+    title: '网协迎新外场活动~~',
+    description: '多彩小游戏还有奖品哦~(๑•̀ㅂ•́)و✧',
     link: '#'
   },
   {
     date: '2024/03/25 晚上',
-    title: '新成员见面会',
-    description: '欢迎新成员加入',
-    tags: ['社团活动'],
+    title: '网协迎新宣讲会',
+    description: '快到碗里来~~',
     link: '#'
   }
 ])
+
+// 当前轮播索引
+const currentIndex = ref(0)
+let carouselTimer = null
+
+// 切换到指定索引
+const goToSlide = (index) => {
+  currentIndex.value = index
+}
+
+// 下一张
+const nextSlide = () => {
+  currentIndex.value = (currentIndex.value + 1) % carouselItems.value.length
+}
+
+// 上一张
+const prevSlide = () => {
+  currentIndex.value = (currentIndex.value - 1 + carouselItems.value.length) % carouselItems.value.length
+}
+
+// 自动轮播
+const startAutoPlay = () => {
+  carouselTimer = setInterval(() => {
+    nextSlide()
+  }, 5000)
+}
+
+const stopAutoPlay = () => {
+  if (carouselTimer) {
+    clearInterval(carouselTimer)
+  }
+}
+
+onMounted(() => {
+  startAutoPlay()
+})
+
+onUnmounted(() => {
+  stopAutoPlay()
+})
 
 // 滚动到顶部
 const scrollToTop = () => {
@@ -47,7 +114,6 @@ const scrollToTop = () => {
 
 // 反馈功能
 const handleFeedback = () => {
-  // 这里可以打开反馈表单或跳转到反馈页面
   alert('反馈功能开发中...')
 }
 </script>
@@ -55,48 +121,70 @@ const handleFeedback = () => {
 <template>
   <div class="timeline-container">
     <div class="timeline-content">
-      <!-- 左侧：活动时间轴 -->
-      <div class="timeline-section">
-        <div class="timeline-item" v-for="(activity, index) in activities" :key="index">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="activity-date">{{ activity.date }}</div>
-            <div class="activity-title">
-              {{ activity.title }}
-              <n-icon size="16" class="link-icon">
-                <LinkOutline />
-              </n-icon>
+      <!-- 左侧：轮播图 -->
+      <div class="carousel-section">
+        <div class="carousel-wrapper" @mouseenter="stopAutoPlay" @mouseleave="startAutoPlay">
+          <div class="carousel-slides" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
+            <div 
+              v-for="item in carouselItems" 
+              :key="item.id" 
+              class="carousel-slide"
+            >
+              <div class="slide-content">
+                <div class="slide-image">
+                  <!-- 占位图，可替换为实际图片 -->
+                  <div class="image-placeholder">
+                    <span class="placeholder-icon">📢</span>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <h3 class="slide-title">{{ item.title }}</h3>
+                  <p class="slide-date">{{ item.date }}</p>
+                  <p class="slide-description">{{ item.description }}</p>
+                  <p class="slide-detail">{{ item.detail }}</p>
+                  <a :href="item.link" class="slide-link">
+                    Learn more >>>
+                  </a>
+                </div>
+              </div>
             </div>
-            <div class="activity-description">{{ activity.description }}</div>
-            <div class="activity-tags">
-              <span v-for="(tag, idx) in activity.tags" :key="idx" class="tag">
-                {{ tag }}
-              </span>
-            </div>
+          </div>
+
+          <!-- 轮播控制按钮 -->
+          <button class="carousel-btn prev" @click="prevSlide">‹</button>
+          <button class="carousel-btn next" @click="nextSlide">›</button>
+
+          <!-- 指示器 -->
+          <div class="carousel-indicators">
+            <span 
+              v-for="(item, index) in carouselItems" 
+              :key="index"
+              :class="['indicator', { active: currentIndex === index }]"
+              @click="goToSlide(index)"
+            ></span>
           </div>
         </div>
       </div>
 
-      <!-- 右侧：介绍卡片 -->
-      <div class="info-section">
-        <div class="info-card">
-          <div class="info-illustration">
-            <!-- 这里可以放置插图 -->
-            <div class="illustration-placeholder">
-              <div class="illustration-icon">🌐</div>
-            </div>
-          </div>
-          <h3 class="info-title">SDU-SNA</h3>
-          <p class="info-subtitle">开放式的交流平台</p>
-          <div class="info-links">
-            <a href="#" class="info-link">📱 101简介</a>
-            <a href="#" class="info-link">📚 101首部故事</a>
+      <!-- 右侧：时间轴 -->
+      <div class="timeline-section">
+        <div class="timeline-item" v-for="(event, index) in timelineEvents" :key="index">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="event-date">{{ event.date }}</div>
+            <a :href="event.link" class="event-title">
+              {{ event.title }}
+              <n-icon size="16" class="link-icon">
+                <LinkOutline />
+              </n-icon>
+            </a>
+            <div class="event-description">{{ event.description }}</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 右下角按钮 -->
+    <!-- 右下角功能按钮 -->
     <div class="action-buttons">
       <n-button circle size="large" class="action-btn" @click="scrollToTop">
         <template #icon>
@@ -121,19 +209,166 @@ const handleFeedback = () => {
   width: 100%;
   padding: 60px 20px;
   background: #f5f7fa;
-  position: relative;
 }
 
 .timeline-content {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
   align-items: start;
 }
 
-/* 左侧时间轴 */
+/* 左侧轮播图 */
+.carousel-section {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.slide-content {
+  padding: 30px;
+}
+
+.slide-image {
+  margin-bottom: 20px;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+}
+
+.slide-info {
+  text-align: center;
+}
+
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.slide-date {
+  font-size: 0.9rem;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.slide-description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.slide-detail {
+  font-size: 0.9rem;
+  color: #888;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.slide-link {
+  display: inline-block;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.slide-link:hover {
+  color: #764ba2;
+  transform: translateX(4px);
+}
+
+/* 轮播控制按钮 */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-btn:hover {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-btn.prev {
+  left: 15px;
+}
+
+.carousel-btn.next {
+  right: 15px;
+}
+
+/* 指示器 */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.indicator.active {
+  width: 24px;
+  border-radius: 4px;
+  background: white;
+}
+
+/* 右侧时间轴 */
 .timeline-section {
   position: relative;
 }
@@ -184,13 +419,13 @@ const handleFeedback = () => {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.activity-date {
+.event-date {
   font-size: 0.9rem;
   color: #666;
   margin-bottom: 8px;
 }
 
-.activity-title {
+.event-title {
   font-size: 1.1rem;
   font-weight: bold;
   color: #333;
@@ -198,105 +433,25 @@ const handleFeedback = () => {
   display: flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.event-title:hover {
+  color: #667eea;
 }
 
 .link-icon {
   color: #667eea;
-  cursor: pointer;
 }
 
-.activity-description {
+.event-description {
   font-size: 0.95rem;
   color: #666;
-  margin-bottom: 12px;
   line-height: 1.6;
 }
 
-.activity-tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tag {
-  padding: 4px 12px;
-  background: #f0f0f0;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  color: #666;
-}
-
-/* 右侧信息卡片 */
-.info-section {
-  position: sticky;
-  top: 100px;
-}
-
-.info-card {
-  background: white;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  text-align: center;
-}
-
-.info-illustration {
-  margin-bottom: 20px;
-}
-
-.illustration-placeholder {
-  width: 100%;
-  height: 200px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.illustration-icon {
-  font-size: 4rem;
-}
-
-.info-title {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 8px;
-}
-
-.info-subtitle {
-  font-size: 1rem;
-  color: #666;
-  margin-bottom: 20px;
-}
-
-.info-links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.info-link {
-  padding: 12px 20px;
-  background: #f5f7fa;
-  border-radius: 8px;
-  text-decoration: none;
-  color: #333;
-  font-size: 0.95rem;
-  transition: all 0.3s;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.info-link:hover {
-  background: #667eea;
-  color: white;
-  transform: translateX(4px);
-}
-
-/* 右下角按钮 */
+/* 右下角功能按钮 */
 .action-buttons {
   position: fixed;
   right: 40px;
@@ -323,15 +478,33 @@ const handleFeedback = () => {
   .timeline-content {
     grid-template-columns: 1fr;
   }
-
-  .info-section {
-    position: static;
-  }
 }
 
 @media only screen and (max-width: 768px) {
   .timeline-container {
     padding: 40px 15px;
+  }
+
+  .slide-content {
+    padding: 20px;
+  }
+
+  .image-placeholder {
+    height: 150px;
+  }
+
+  .placeholder-icon {
+    font-size: 3rem;
+  }
+
+  .slide-title {
+    font-size: 1.2rem;
+  }
+
+  .carousel-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
   }
 
   .timeline-item {
@@ -353,8 +526,9 @@ const handleFeedback = () => {
     bottom: 20px;
   }
 
-  .info-illustration {
-    height: 150px;
+  .action-btn {
+    width: 48px;
+    height: 48px;
   }
 }
 </style>

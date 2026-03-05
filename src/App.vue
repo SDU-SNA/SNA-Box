@@ -1,5 +1,5 @@
 <script setup>
-import { NLayout, NLayoutContent, NLayoutFooter, NMessageProvider, NBackTop, NConfigProvider } from 'naive-ui'
+import { NLayout, NLayoutContent, NLayoutFooter, NMessageProvider, NConfigProvider } from 'naive-ui'
 import { useRouter, useRoute } from 'vue-router'
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
@@ -22,7 +22,6 @@ const themeOverrides = {
 
 <template>
   <n-message-provider>
-    <n-back-top :right="100" :visibility-height="100" />
     <n-layout>
       <n-config-provider :theme-overrides="themeOverrides">
         <Header />
