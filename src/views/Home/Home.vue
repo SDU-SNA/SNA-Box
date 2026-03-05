@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { NSpace, NGrid, NGi, NIcon, NButton } from 'naive-ui'
+import Timeline from './components/Timeline.vue'
 
 // 统计数据
 const statistics = ref({
@@ -129,6 +130,9 @@ const jumpTo = (url) => {
         </n-gi>
       </n-grid>
     </div>
+
+    <!-- 活动时间轴区域 -->
+    <Timeline />
   </div>
 </template>
 
